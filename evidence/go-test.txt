@@ -1,0 +1,13 @@
+=== RUN   TestSyntheticQuality
+    analytics_test.go:44: TP=23 FP=0 TN=977 FN=0 F1=100.00% FPR=0.00% forecast (1-WAPE)=93.90%
+--- PASS: TestSyntheticQuality (0.00s)
+=== RUN   TestWindowConstantAndEviction
+--- PASS: TestWindowConstantAndEviction (0.00s)
+=== RUN   TestHTTPFlow
+--- PASS: TestHTTPFlow (0.00s)
+=== RUN   TestAnalyzeCache
+--- PASS: TestAnalyzeCache (0.00s)
+=== RUN   TestRedisReply
+--- PASS: TestRedisReply (0.00s)
+PASS
+ok  	example.com/go-metrics	1.120s

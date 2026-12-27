@@ -1,0 +1,41 @@
+{
+  "datasources": {
+    "datasources.yaml": {
+      "apiVersion": 1,
+      "datasources": [
+        {
+          "name": "Prometheus",
+          "uid": "prometheus",
+          "type": "prometheus",
+          "access": "proxy",
+          "url": "http://prometheus-server.monitoring.svc.cluster.local",
+          "isDefault": true
+        }
+      ]
+    }
+  },
+  "dashboardProviders": {
+    "dashboardproviders.yaml": {
+      "apiVersion": 1,
+      "providers": [
+        {
+          "name": "go-metrics",
+          "type": "file",
+          "options": {
+            "path": "/var/lib/grafana/dashboards/go-metrics"
+          }
+        }
+      ]
+    }
+  },
+  "dashboards": {
+    "go-metrics": {
+      "http": {
+        "json": "{\"uid\":\"go-metrics-http\",\"title\":\"Go Metrics · HTTP\",\"schemaVersion\":39,\"version\":1,\"refresh\":\"5s\",\"time\":{\"from\":\"now-15m\",\"to\":\"now\"},\"panels\":[{\"id\":1,\"title\":\"Request rate\",\"type\":\"timeseries\",\"gridPos\":{\"x\":0,\"y\":0,\"w\":12,\"h\":8},\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum(rate(go_metrics_http_requests_total[1m]))\"}],\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]}},{\"id\":2,\"title\":\"HTTP p95\",\"type\":\"timeseries\",\"gridPos\":{\"x\":12,\"y\":0,\"w\":12,\"h\":8},\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.95, sum by (le) (rate(go_metrics_http_duration_seconds_bucket[1m])))\"}],\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]}},{\"id\":3,\"title\":\"HTTP errors per second\",\"type\":\"timeseries\",\"gridPos\":{\"x\":0,\"y\":8,\"w\":12,\"h\":8},\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum(rate(go_metrics_http_errors_total[1m]))\"}],\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]}}]}"
+      },
+      "analytics": {
+        "json": "{\"uid\":\"go-metrics-analytics\",\"title\":\"Go Metrics · Analytics and scaling\",\"schemaVersion\":39,\"version\":1,\"refresh\":\"5s\",\"time\":{\"from\":\"now-15m\",\"to\":\"now\"},\"panels\":[{\"id\":1,\"title\":\"Anomalies per minute\",\"type\":\"timeseries\",\"gridPos\":{\"x\":0,\"y\":0,\"w\":12,\"h\":8},\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum(increase(go_metrics_anomalies_total[1m]))\"}],\"fieldConfig\":{\"defaults\":{\"unit\":\"short\"},\"overrides\":[]}},{\"id\":2,\"title\":\"Available replicas\",\"type\":\"timeseries\",\"gridPos\":{\"x\":12,\"y\":0,\"w\":12,\"h\":8},\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"targets\":[{\"refId\":\"A\",\"expr\":\"kube_deployment_status_replicas_available{namespace=\\\"go-metrics\\\",deployment=\\\"go-metrics\\\"}\"}],\"fieldConfig\":{\"defaults\":{\"unit\":\"short\"},\"overrides\":[]}},{\"id\":3,\"title\":\"Events processed per second\",\"type\":\"timeseries\",\"gridPos\":{\"x\":0,\"y\":8,\"w\":12,\"h\":8},\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum(rate(go_metrics_events_processed_total[1m]))\"}],\"fieldConfig\":{\"defaults\":{\"unit\":\"ops\"},\"overrides\":[]}},{\"id\":4,\"title\":\"Queue depth\",\"type\":\"timeseries\",\"gridPos\":{\"x\":12,\"y\":8,\"w\":12,\"h\":8},\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum(go_metrics_queue_depth)\"}],\"fieldConfig\":{\"defaults\":{\"unit\":\"short\"},\"overrides\":[]}}]}"
+      }
+    }
+  }
+}

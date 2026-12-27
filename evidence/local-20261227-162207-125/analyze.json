@@ -1,0 +1,14 @@
+{
+    "timestamp":  "2026-12-27T13:22:18Z",
+    "samples":  50,
+    "cpu":  {
+                "rolling_average":  50.50000000000001,
+                "z_score":  -0.33635852726573334,
+                "anomaly":  false
+            },
+    "rps":  {
+                "rolling_average":  500,
+                "z_score":  null,
+                "anomaly":  false
+            }
+}

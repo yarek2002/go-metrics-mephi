@@ -1,0 +1,14 @@
+{
+  "memory": {
+    "requests": 4000,
+    "connections": 8,
+    "p95_ms": 4.4879,
+    "redis_hits": 0
+  },
+  "redis": {
+    "requests": 4000,
+    "connections": 8,
+    "p95_ms": 5.0102,
+    "redis_hits": 3986
+  }
+}

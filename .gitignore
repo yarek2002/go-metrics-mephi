@@ -1,0 +1,8 @@
+*.exe
+__pycache__/
+*.pyc
+.env
+.env.*
+/evidence/*.pprof
+/evidence/service.log
+/evidence/load-500.json

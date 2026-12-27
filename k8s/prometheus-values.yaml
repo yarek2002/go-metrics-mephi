@@ -1,0 +1,27 @@
+extraScrapeConfigs: |
+  - job_name: go-metrics
+    scrape_interval: 5s
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces:
+          names: [go-metrics]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app, __meta_kubernetes_pod_container_port_name]
+        action: keep
+        regex: go-metrics;http
+      - source_labels: [__meta_kubernetes_pod_phase]
+        action: keep
+        regex: Running
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: go-metrics
+        rules:
+          - alert: GoMetricsAnomalyBurst
+            expr: sum(increase(go_metrics_anomalies_total[1m])) > 5
+            labels:
+              severity: warning
+            annotations:
+              summary: More than five anomalies in one minute

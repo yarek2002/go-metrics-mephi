@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!go.mod
+!analytics.go
+!main.go
+!redis.go
+!metrics.go

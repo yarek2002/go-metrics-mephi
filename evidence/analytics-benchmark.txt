@@ -1,0 +1,7 @@
+goos: windows
+goarch: amd64
+pkg: example.com/go-metrics
+cpu: Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz
+BenchmarkAnalyzeEvent-24    	11056244	       430.4 ns/op	      16 B/op	       2 allocs/op
+PASS
+ok  	example.com/go-metrics	6.389s
